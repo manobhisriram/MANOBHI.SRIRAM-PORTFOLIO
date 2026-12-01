@@ -66,6 +66,15 @@ nav.scrolled{background:rgba(0,0,0,0.95);border-bottom-color:rgba(255,255,255,0.
 .nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--white);transition:width 0.4s cubic-bezier(0.4,0,0.2,1);}
 .nav-links a:hover{color:var(--white);}
 .nav-links a:hover::after{width:100%;}
+.nav-links a,.logo{white-space:nowrap;}
+@media (max-width:1150px) and (min-width:1001px){.nav-links{gap:1.3rem;}.nav-links a{letter-spacing:0.1em;font-size:0.68rem;}nav{padding-left:4%;padding-right:4%;}}
+@media (max-width:1000px){
+  .nav-links{position:fixed;top:0;right:-100%;width:75%;max-width:280px;height:100vh;background:var(--black);flex-direction:column;padding:6rem 2rem;gap:2rem;transition:right 0.4s;border-left:1px solid rgba(255,255,255,0.1);}
+  .nav-links.active{right:0;}
+  nav .mobile-toggle{display:block;}
+  .nav-container > .btn{margin-left:auto;margin-right:1rem;}
+}
+@media (max-width:420px){.logo{white-space:normal;}}
 .mobile-toggle{display:none;background:none;border:none;color:var(--white);font-size:1.4rem;cursor:pointer;z-index:1001;}
 
 .hero{min-height:100vh;display:flex;align-items:center;background:var(--black);padding:7rem 8% 5rem 6%;position:relative;overflow:hidden;}
@@ -171,12 +180,37 @@ nav.scrolled{background:rgba(0,0,0,0.95);border-bottom-color:rgba(255,255,255,0.
 
 .certs-section{background:var(--off-black);padding:clamp(3rem,8vw,6rem) 6%;}
 .certs-inner{max-width:1320px;margin:0 auto;}
-.certs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:2rem;margin-top:3rem;}
+.certs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:2rem;margin-top:3rem;}
 .cert-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);padding:2rem;display:flex;align-items:flex-start;gap:1.5rem;transition:all 0.3s;}
 .cert-card:hover{background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.3);transform:translateY(-4px);}
 .cert-icon{width:52px;height:52px;display:flex;align-items:center;justify-content:center;border:2px solid rgba(255,255,255,0.2);font-size:1.5rem;flex-shrink:0;}
 .cert-name{font-family:'Syne',sans-serif;font-size:clamp(0.88rem,1.8vw,0.95rem);font-weight:700;color:var(--white);margin-bottom:0.4rem;}
 .cert-issuer{font-family:'JetBrains Mono',monospace;font-size:0.68rem;letter-spacing:0.12em;color:var(--grey-400);text-transform:uppercase;}
+:root{--claude:#D97757;--claude-soft:#E8A48C;}
+.certs-grid{margin-top:1.5rem;}
+.cert-group-label{font-family:'JetBrains Mono',monospace;font-size:clamp(0.7rem,1.5vw,0.75rem);letter-spacing:0.25em;text-transform:uppercase;color:var(--grey-400);margin:clamp(2.5rem,5vw,3.5rem) 0 0;padding-bottom:1rem;border-bottom:1px solid rgba(255,255,255,0.15);display:flex;align-items:center;gap:0.8rem;}
+.section-header + .cert-group-label{margin-top:0;}
+.cert-group-label i{color:var(--white);}
+.cert-group-count{margin-left:auto;font-family:'Orbitron',sans-serif;font-size:0.8rem;letter-spacing:0.05em;color:var(--claude-soft);}
+.cc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2rem;margin-top:1.5rem;}
+.cc-card{--accent:var(--claude);--accent-soft:var(--claude-soft);--accent-tint:rgba(217,119,87,0.12);--accent-line:rgba(217,119,87,0.35);position:relative;background:linear-gradient(160deg,var(--accent-tint),rgba(255,255,255,0.02) 65%);border:1px solid var(--accent-line);padding:1.6rem 1.5rem;display:flex;flex-direction:column;gap:0.9rem;transition:border-color 0.3s,background-color 0.3s,box-shadow 0.3s;}
+.cc-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent);}
+.cc-card:hover{border-color:var(--accent);box-shadow:0 18px 50px var(--accent-tint);}
+.cc-top{display:flex;justify-content:space-between;align-items:center;gap:0.8rem;}
+.cc-mark{width:42px;height:42px;border:1.5px solid var(--accent-line);display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:1.15rem;}
+.cc-level{font-family:'JetBrains Mono',monospace;font-size:0.6rem;letter-spacing:0.16em;text-transform:uppercase;padding:0.3rem 0.6rem;border:1px solid var(--accent);color:var(--accent-soft);white-space:nowrap;}
+.cc-level.pro{background:var(--accent);color:#000;font-weight:700;}
+.cc-name{font-family:'Orbitron',sans-serif;font-size:clamp(0.82rem,1.5vw,0.92rem);font-weight:700;text-transform:uppercase;line-height:1.4;color:var(--white);}
+.cc-meta{font-family:'JetBrains Mono',monospace;font-size:0.64rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--grey-400);}
+.cc-verify{margin-top:auto;padding-top:0.4rem;font-family:'JetBrains Mono',monospace;font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent-soft);text-decoration:none;display:inline-flex;align-items:center;gap:0.5rem;transition:color 0.3s;}
+.cc-verify:hover{color:var(--white);}
+.cc-verify i{font-size:0.6rem;}
+.cc-card.azure{--accent:#0078D4;--accent-soft:#5EB1F0;--accent-tint:rgba(0,120,212,0.14);--accent-line:rgba(0,120,212,0.45);}
+.cc-card.aws{--accent:#FF9900;--accent-soft:#FFC266;--accent-tint:rgba(255,153,0,0.11);--accent-line:rgba(255,153,0,0.4);}
+.cc-card.azure .cc-level.pro{color:#fff;}
+.cc-grid.three{grid-template-columns:repeat(3,minmax(0,1fr));}
+@media (max-width:1100px){.cc-grid,.cc-grid.three{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media (max-width:560px){.cc-grid,.cc-grid.three{grid-template-columns:1fr;}}
 
 .global-container{max-width:1320px;margin:0 auto;min-height:70vh;display:flex;align-items:center;justify-content:space-between;gap:clamp(2rem,8vw,5rem);position:relative;flex-wrap:wrap;}
 .global-content{flex:1;z-index:2;min-width:min(100%,400px);}
@@ -234,8 +268,74 @@ footer{background:var(--off-black);border-top:1px solid rgba(255,255,255,0.1);pa
 .modal-image img{width:100%;height:100%;object-fit:cover;opacity:0.7;}
 .modal-image-placeholder{color:rgba(255,255,255,0.15);font-family:'Orbitron',sans-serif;font-size:0.75rem;letter-spacing:0.2em;text-transform:uppercase;}
 
-.proj-row-card:hover{transform:translateY(-6px);box-shadow:0 30px 80px rgba(0,0,0,0.18);border-color:var(--black);}
-.proj-row-card:hover img{transform:scale(1.06);filter:grayscale(0);}
+/* OPEN SOURCE */
+.os-section{background:var(--black);color:var(--white);padding:clamp(4rem,10vw,7rem) 6%;border-bottom:1px solid rgba(255,255,255,0.08);}
+.os-inner{max-width:1320px;margin:0 auto;}
+.os-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:2rem;margin-bottom:clamp(3rem,6vw,4.5rem);}
+.os-stat{padding-left:1.4rem;border-left:2px solid rgba(255,255,255,0.3);}
+.os-stat-num{font-family:'Orbitron',sans-serif;font-size:clamp(1.9rem,4.5vw,2.8rem);font-weight:900;line-height:1;}
+.os-stat-label{font-family:'JetBrains Mono',monospace;font-size:clamp(0.62rem,1.4vw,0.7rem);letter-spacing:0.15em;text-transform:uppercase;color:var(--grey-400);margin-top:0.6rem;line-height:1.6;}
+.os-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,500px),1fr));gap:1.5rem;}
+.os-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);padding:clamp(1.5rem,3vw,2.2rem);display:flex;flex-direction:column;position:relative;transition:background-color 0.3s,border-color 0.3s;}
+.os-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--white);}
+.os-card:hover{background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.3);}
+.os-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap;margin-bottom:0.5rem;}
+.os-repo{font-family:'Orbitron',sans-serif;font-size:clamp(1rem,2.2vw,1.25rem);font-weight:900;text-transform:uppercase;letter-spacing:0.04em;}
+.os-stars{font-family:'JetBrains Mono',monospace;font-size:0.7rem;letter-spacing:0.1em;color:var(--grey-200);padding:0.3rem 0.7rem;border:1px solid rgba(255,255,255,0.2);white-space:nowrap;}
+.os-stars i{margin-right:0.35rem;}
+.os-repo-desc{font-size:clamp(0.8rem,1.6vw,0.86rem);color:var(--grey-400);line-height:1.6;margin-bottom:1rem;}
+.os-chip{align-self:flex-start;font-family:'JetBrains Mono',monospace;font-size:0.64rem;letter-spacing:0.14em;text-transform:uppercase;background:var(--white);color:var(--black);padding:0.35rem 0.75rem;margin-bottom:1.3rem;font-weight:600;}
+.os-list{list-style:none;display:grid;gap:0.8rem;margin-bottom:1.5rem;flex:1;align-content:start;}
+.os-list li{font-size:clamp(0.8rem,1.6vw,0.88rem);color:var(--grey-200);line-height:1.75;padding-left:1.4rem;position:relative;}
+.os-list li::before{content:'▸';position:absolute;left:0;color:var(--white);font-size:0.72rem;}
+.os-list li strong{color:var(--white);}
+.os-list a,.os-row a,.modal-list a{color:var(--white);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,0.35);}
+.os-list a:hover,.os-row a:hover,.modal-list a:hover{text-decoration-color:var(--white);}
+.os-links{display:flex;gap:0.7rem;flex-wrap:wrap;}
+.os-link{display:inline-flex;align-items:center;gap:0.5rem;padding:0.6rem 1.1rem;border:1px solid rgba(255,255,255,0.3);color:var(--grey-200);text-decoration:none;font-family:'JetBrains Mono',monospace;font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;transition:all 0.3s;background:transparent;cursor:pointer;}
+.os-link:hover,.os-link.solid{background:var(--white);color:var(--black);border-color:var(--white);}
+.os-link.solid:hover{background:var(--grey-100);}
+.os-subhead{font-family:'JetBrains Mono',monospace;font-size:clamp(0.7rem,1.5vw,0.75rem);letter-spacing:0.25em;text-transform:uppercase;color:var(--grey-400);margin:clamp(3rem,6vw,4.5rem) 0 0.6rem;padding-bottom:1rem;border-bottom:1px solid rgba(255,255,255,0.15);display:flex;align-items:center;gap:0.8rem;}
+.os-subhead i{color:var(--white);}
+.os-subnote{font-size:0.82rem;color:var(--grey-600);line-height:1.7;margin:0.8rem 0 0.4rem;}
+.os-row{display:flex;justify-content:space-between;align-items:flex-start;gap:2rem;padding:1.3rem 0;border-bottom:1px solid rgba(255,255,255,0.08);}
+.os-row-main{flex:1;}
+.os-row-title{font-family:'Orbitron',sans-serif;font-size:clamp(0.78rem,1.6vw,0.88rem);font-weight:700;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:0.4rem;line-height:1.5;}
+.os-row-title a{text-decoration:none;}
+.os-row-desc{font-size:clamp(0.8rem,1.6vw,0.86rem);color:var(--grey-400);line-height:1.7;}
+.os-pill{font-family:'JetBrains Mono',monospace;font-size:0.6rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--grey-200);border:1px solid rgba(255,255,255,0.25);padding:0.3rem 0.65rem;white-space:nowrap;flex-shrink:0;}
+.os-cta{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;margin-top:clamp(3rem,6vw,4rem);}
+.os-section code,.modal-list code{font-family:'JetBrains Mono',monospace;font-size:0.88em;background:rgba(255,255,255,0.08);padding:0.05em 0.35em;}
+.modal-list .pr-date{font-family:'JetBrains Mono',monospace;font-size:0.68rem;letter-spacing:0.08em;color:var(--grey-400);margin-left:0.4rem;white-space:nowrap;}
+
+.proj-grid{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem;align-items:stretch;}
+.proj-group-label{grid-column:1/-1;}
+.work-banner{grid-column:1/-1;background:var(--black);color:var(--white);padding:clamp(1.8rem,4vw,3rem);display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:center;position:relative;overflow:hidden;scroll-margin-top:90px;}
+.work-banner::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:var(--white);}
+.work-banner::after{content:'';position:absolute;right:-120px;top:-120px;width:360px;height:360px;background:radial-gradient(circle,rgba(255,255,255,0.07),transparent 70%);pointer-events:none;}
+.wb-label{font-family:'JetBrains Mono',monospace;font-size:clamp(0.62rem,1.4vw,0.7rem);letter-spacing:0.25em;text-transform:uppercase;color:var(--grey-400);display:flex;align-items:center;gap:0.7rem;margin-bottom:1.1rem;}
+.wb-dot,.live-pill::before{width:8px;height:8px;border-radius:50%;background:#3DDC84;box-shadow:0 0 10px #3DDC84;animation:pulse 2s ease-in-out infinite;flex-shrink:0;}
+.wb-title{font-family:'Orbitron',sans-serif;font-size:clamp(1.6rem,4vw,2.7rem);font-weight:900;text-transform:uppercase;line-height:1.1;margin-bottom:1rem;}
+.wb-title em{font-style:italic;font-weight:400;color:var(--grey-200);}
+.wb-role{font-family:'Syne',sans-serif;font-size:clamp(0.88rem,1.8vw,1rem);font-weight:600;color:var(--grey-200);display:flex;flex-wrap:wrap;align-items:center;gap:0.8rem;margin-bottom:1.1rem;}
+.wb-period{font-family:'JetBrains Mono',monospace;font-size:0.66rem;font-weight:400;letter-spacing:0.14em;text-transform:uppercase;color:var(--grey-400);padding:0.35rem 0.8rem;border:1px solid rgba(255,255,255,0.2);white-space:nowrap;}
+.wb-desc{font-size:clamp(0.85rem,1.7vw,0.95rem);color:var(--grey-400);line-height:1.85;max-width:560px;}
+.wb-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.14);position:relative;z-index:1;}
+.wb-stat{background:var(--black);padding:clamp(1rem,2.4vw,1.5rem);}
+.wb-stat-num{font-family:'Orbitron',sans-serif;font-size:clamp(1.3rem,3vw,1.9rem);font-weight:900;line-height:1;}
+.wb-stat-label{font-family:'JetBrains Mono',monospace;font-size:0.6rem;letter-spacing:0.13em;text-transform:uppercase;color:var(--grey-400);margin-top:0.55rem;line-height:1.5;}
+.proj-img{position:relative;}
+.live-pill{position:absolute;top:14px;left:14px;z-index:1;display:inline-flex;align-items:center;gap:0.5rem;background:rgba(0,0,0,0.82);backdrop-filter:blur(6px);color:var(--white);font-family:'JetBrains Mono',monospace;font-size:0.6rem;letter-spacing:0.14em;text-transform:uppercase;padding:0.45rem 0.75rem;}
+.live-pill::before{content:'';width:7px;height:7px;}
+@media (max-width:900px){.work-banner{grid-template-columns:1fr;}}
+
+.proj-row-card{display:flex;flex-direction:column;background:var(--white);border:1px solid rgba(0,0,0,0.1);overflow:hidden;transition:box-shadow 0.4s,border-color 0.4s;}
+.proj-row-card:hover{box-shadow:0 25px 60px rgba(0,0,0,0.15);border-color:var(--black);}
+.proj-img{aspect-ratio:16/9;background:#FFFFFF;border-bottom:1px solid rgba(0,0,0,0.08);overflow:hidden;}
+.proj-img img{width:100%;height:100%;object-fit:contain;display:block;}
+.proj-body{flex:1;padding:clamp(1.2rem,2.2vw,1.8rem);display:flex;flex-direction:column;justify-content:space-between;}
+.proj-grid > .proj-row-card:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 1rem);}
+@media (max-width:900px){.proj-grid{grid-template-columns:1fr;}.proj-grid > .proj-row-card:last-child:nth-child(odd){width:100%;}}
 .proj-links{display:flex;gap:0.8rem;flex-wrap:wrap;margin-top:1.2rem;}
 
 @media (max-width:768px){
@@ -249,8 +349,7 @@ footer{background:var(--off-black);border-top:1px solid rgba(255,255,255,0.1);pa
   .exp-header{flex-direction:column;gap:0.8rem;}
   .project-metrics{grid-template-columns:1fr 1fr;}
   .modal-close{top:1rem;right:1rem;width:40px;height:40px;}
-  .proj-row-card{flex-direction:column !important;}
-  .proj-row-card > div:first-child{width:100% !important;min-height:180px !important;}
+  .os-row{flex-direction:column;gap:0.7rem;}
 }
 @media (max-width:480px){
   .global-stats{flex-wrap:wrap;}
@@ -274,10 +373,11 @@ footer{background:var(--off-black);border-top:1px solid rgba(255,255,255,0.1);pa
     <ul class="nav-links" id="navLinks">
       <li><a href="#experience">Experience</a></li>
       <li><a href="#projects">Projects</a></li>
+      <li><a href="#opensource">Open Source</a></li>
       <li><a href="#tech">Tech Stack</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <a href="Manobhi_SriRam_AI_Engineer_Resume.pdf" target="_blank" class="btn btn-white" style="padding:0.5rem 1.2rem;font-size:0.7rem;letter-spacing:0.14em;">Resume <i class="fas fa-download"></i></a>
+    <a href="https://github.com/manobhisriram" target="_blank" rel="noopener" class="btn btn-white" style="padding:0.5rem 1.2rem;font-size:0.7rem;letter-spacing:0.14em;">GitHub <i class="fab fa-github"></i></a>
     <button class="mobile-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
   </div>
 </nav>
@@ -347,66 +447,6 @@ footer{background:var(--off-black);border-top:1px solid rgba(255,255,255,0.1);pa
   </div>
 </section>
 
-<!-- EXPERIENCE -->
-<section class="experience-section" id="experience">
-  <div class="experience-inner">
-    <div class="section-header">
-      <div class="section-label" style="color:var(--grey-400);"><span class="line"></span> Work Experience</div>
-      <h2 class="section-title" style="color:var(--white);">Production <em>Impact</em></h2>
-      <p class="section-desc" style="color:var(--grey-400);">Real systems. Real users. Measurable outcomes.</p>
-    </div>
-
-    <div class="exp-card">
-      <div class="exp-header">
-        <div>
-          <div class="exp-company">Ascendion</div>
-          <div class="exp-role">AI Engineer — Generative AI & ML | Technical Lead</div>
-        </div>
-        <div class="exp-period">Aug 2025 — Present · Chennai, IN</div>
-      </div>
-
-      <div class="exp-projects">
-        <div>
-          <div class="exp-project-title">Project 1 — Leadership Mobility Command Center (Generative AI + Agentic AI Enterprise Operations)</div>
-          <ul class="exp-bullets">
-            <li><strong>Sole AI technical lead</strong> — led cross-functional coordination across DevOps, IT, driver operations, and executive admin teams across 12 countries; presented live demos to senior directors at every delivery phase.</li>
-            <li>Designed and deployed <strong>LangGraph multi-agent orchestration system</strong> (flight intelligence agent + ground transport agent, shared trip-state memory, autonomous lifecycle management) — replaced all fragmented manual workflows; <strong>now Ascendion's global standard operating platform</strong> for executive mobility across 5,000+ employees.</li>
-            <li>Built <strong>production RAG pipeline</strong> with <strong>LangGraph multi-agent orchestration and AWS Bedrock model routing</strong> (Claude Haiku for lightweight tasks, Claude Sonnet 4.5 for complex reasoning), <strong>AWS Bedrock Titan Embeddings, and Qdrant</strong> vector store on <strong>13,000+ vectorised trip records</strong> — eliminated all manual trip coordination, follow-ups, and status tracking; <strong>300+ coordinator hours saved/month</strong> across all global offices.</li>
-            <li>Integrated <strong>Aviationstack real-time flight telemetry, Google Maps API, Microsoft Teams broadcasting, and Twilio/Firebase GPS sync</strong> — fully autonomous end-to-end operation with <strong>zero manual dispatch since launch</strong>.</li>
-            <li>Implemented <strong>LLMOps in production</strong> with full observability via <strong>Langfuse</strong> for every agent decision, tool call, and state transition.</li>
-          </ul>
-          <div class="exp-metrics">
-            <div class="exp-metric"><div class="exp-metric-val">12</div><div class="exp-metric-label">Countries</div></div>
-            <div class="exp-metric"><div class="exp-metric-val">5,000+</div><div class="exp-metric-label">Employees</div></div>
-            <div class="exp-metric"><div class="exp-metric-val">0</div><div class="exp-metric-label">Manual Dispatch Since Launch</div></div>
-            <div class="exp-metric"><div class="exp-metric-val">300+</div><div class="exp-metric-label">Coordinator Hours Saved/Mo</div></div>
-            <div class="exp-metric"><div class="exp-metric-val">13K+</div><div class="exp-metric-label">Vectorised Trip Records</div></div>
-          </div>
-        </div>
-
-        <div style="padding-top:2rem;border-top:1px solid rgba(255,255,255,0.08);">
-          <div class="exp-project-title">Project 2 — Legal Contract Intelligence Platform</div>
-          <ul class="exp-bullets">
-            <li>Reviews contracts in under a minute for <strong>₹4.48 ($0.054)</strong> vs 2–4 hrs of manual review — saves <strong>~₹1,400 per review</strong>. Validated across <strong>150+ real contracts</strong>.</li>
-            <li>Architected a <strong>4-agent AutoGen pipeline</strong> — chosen over LangGraph for true agent-to-agent debate — where <strong>Claude Sonnet 4.5</strong> extracts clauses, <strong>GPT-4o</strong> classifies risk against 47 known patterns, <strong>Gemini 1.5 Pro</strong> flags deviations from standard templates, and <strong>Claude Opus 4.5</strong> synthesises deal-breakers and negotiation priorities into the final report.</li>
-            <li>Extended the pipeline with <strong>Claude/GPT-4o Vision</strong> to pull tables, stamps, and handwritten redlines directly from scanned contract pages.</li>
-            <li>Delivered a <strong>RAG search system</strong> (Milvus, OpenAI embeddings, Cohere reranking) for plain-English queries across the contract library — <strong>34.2% cache hit rate</strong> cut repeat-query cost to near-zero — plus a scheduled agent that checks 5 regulatory sources daily and auto-flags impacted contracts.</li>
-            <li>Exposed the entire system as <strong>4 MCP servers (17 tools)</strong> so it runs natively inside Claude Desktop.</li>
-            <li>Validated reliability pre-launch: <strong>LLM-judge evaluation scored 82.4% accuracy</strong> across 100 CUAD contracts, adversarial red-teaming cut failure rate from <strong>41% to 9%</strong> over 3 rounds — monitored in production via Datadog APM and Langfuse.</li>
-          </ul>
-          <div class="exp-metrics">
-            <div class="exp-metric"><div class="exp-metric-val">&lt; 1 min</div><div class="exp-metric-label">Review Time</div></div>
-            <div class="exp-metric"><div class="exp-metric-val">₹4.48 / $0.054</div><div class="exp-metric-label">Cost Per Review</div></div>
-            <div class="exp-metric"><div class="exp-metric-val">150+</div><div class="exp-metric-label">Contracts Validated</div></div>
-            <div class="exp-metric"><div class="exp-metric-val">82.4%</div><div class="exp-metric-label">LLM Judge Score</div></div>
-            <div class="exp-metric"><div class="exp-metric-val">41%→9%</div><div class="exp-metric-label">Failure Rate, Red-Teamed</div></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <div class="ink-break" style="background:var(--off-black);">
   <svg viewBox="0 0 1440 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
     <path d="M0,0 L1440,0 L1440,26 C1280,44 1140,6 980,28 C840,46 700,10 560,30 C420,50 300,8 180,26 C80,40 30,20 0,30 Z" fill="#F5F5F3"/>
@@ -423,18 +463,30 @@ footer{background:var(--off-black);border-top:1px solid rgba(255,255,255,0.1);pa
     </div>
   </div>
 
-  <div style="max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:2rem;">
+  <div class="proj-grid">
 
-    <div style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--grey-600);padding-bottom:0.8rem;border-bottom:2px solid rgba(0,0,0,0.12);margin-bottom:0.5rem;">
-      <i class="fas fa-building" style="margin-right:0.6rem;"></i> Production — Ascendion (Enterprise)
+    <div class="work-banner" id="experience">
+      <div class="wb-main">
+        <div class="wb-label"><span class="wb-dot"></span> Work Experience · Live in Production</div>
+        <h3 class="wb-title">Built at <em>Ascendion</em></h3>
+        <div class="wb-role">AI Engineer — Generative AI &amp; ML · Technical Lead <span class="wb-period">Aug 2025 — Present · Chennai, IN</span></div>
+        <p class="wb-desc">Sole AI technical lead on two enterprise platforms now running in production — owning every decision from architecture and compliance to live demos for senior directors. Real systems, real users, measurable outcomes.</p>
+      </div>
+      <div class="wb-stats">
+        <div class="wb-stat"><div class="wb-stat-num">5,000+</div><div class="wb-stat-label">Employees Served</div></div>
+        <div class="wb-stat"><div class="wb-stat-num">12</div><div class="wb-stat-label">Countries</div></div>
+        <div class="wb-stat"><div class="wb-stat-num">300+</div><div class="wb-stat-label">Coordinator Hrs Saved / Mo</div></div>
+        <div class="wb-stat"><div class="wb-stat-num">50K+</div><div class="wb-stat-label">Event Photos Indexed</div></div>
+      </div>
     </div>
 
     <!-- Project 1: AI Media Intelligence -->
-    <div style="display:flex;background:var(--white);border:1px solid rgba(0,0,0,0.1);overflow:hidden;transition:all 0.5s cubic-bezier(0.4,0,0.2,1);" class="proj-row-card">
-      <div style="width:48%;min-height:260px;flex-shrink:0;overflow:hidden;position:relative;">
-        <img src="FACEFINDR.jpg" alt="AI Media Intelligence Platform" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.7s cubic-bezier(0.4,0,0.2,1);filter:grayscale(0.3);">
+    <div class="proj-row-card">
+      <div class="proj-img">
+        <span class="live-pill">Live at Ascendion</span>
+        <img src="FACEFINDR.jpg" alt="AI Media Intelligence Platform">
       </div>
-      <div style="flex:1;padding:clamp(1.2rem,2vw,1.8rem);display:flex;flex-direction:column;justify-content:space-between;">
+      <div class="proj-body">
         <div>
           <div class="project-category"><i class="fas fa-eye"></i> Enterprise AI · Facial Recognition · Vector Search</div>
           <h3 style="font-family:'Orbitron',sans-serif;font-size:clamp(0.85rem,1.8vw,1.05rem);font-weight:700;color:var(--black);margin-bottom:0.6rem;line-height:1.3;text-transform:uppercase;">AI Media Intelligence Platform</h3>
@@ -456,11 +508,12 @@ footer{background:var(--off-black);border-top:1px solid rgba(255,255,255,0.1);pa
     </div>
 
     <!-- Project 2: Mobility Command Center -->
-    <div style="display:flex;background:var(--white);border:1px solid rgba(0,0,0,0.1);overflow:hidden;transition:all 0.5s cubic-bezier(0.4,0,0.2,1);" class="proj-row-card">
-      <div style="width:48%;min-height:260px;flex-shrink:0;overflow:hidden;position:relative;">
-        <img src="FLIGHT-CAR.jpg" alt="Leadership Mobility Command Center" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.7s cubic-bezier(0.4,0,0.2,1);filter:grayscale(0.3);">
+    <div class="proj-row-card">
+      <div class="proj-img">
+        <span class="live-pill">Live at Ascendion</span>
+        <img src="FLIGHT-CAR.jpg" alt="Leadership Mobility Command Center">
       </div>
-      <div style="flex:1;padding:clamp(1.2rem,2vw,1.8rem);display:flex;flex-direction:column;justify-content:space-between;">
+      <div class="proj-body">
         <div>
           <div class="project-category"><i class="fas fa-robot"></i> Agentic AI · Multi-Agent · Enterprise Operations</div>
           <h3 style="font-family:'Orbitron',sans-serif;font-size:clamp(0.85rem,1.8vw,1.05rem);font-weight:700;color:var(--black);margin-bottom:0.6rem;line-height:1.3;text-transform:uppercase;">Leadership Mobility Command Center</h3>
@@ -482,16 +535,16 @@ footer{background:var(--off-black);border-top:1px solid rgba(255,255,255,0.1);pa
     </div>
 
     <!-- Sub-label: Personal Projects -->
-    <div style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--grey-600);padding-bottom:0.8rem;border-bottom:2px solid rgba(0,0,0,0.12);margin:1rem 0 0.5rem;">
+    <div class="proj-group-label" style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--grey-600);padding-bottom:0.8rem;border-bottom:2px solid rgba(0,0,0,0.12);margin:1rem 0 0.5rem;">
       <i class="fas fa-code" style="margin-right:0.6rem;"></i> Personal Projects
     </div>
 
     <!-- Project 3: Legal Contract Intelligence -->
-    <div style="display:flex;background:var(--white);border:1px solid rgba(0,0,0,0.1);overflow:hidden;transition:all 0.5s cubic-bezier(0.4,0,0.2,1);" class="proj-row-card">
-      <div style="width:48%;min-height:260px;flex-shrink:0;overflow:hidden;position:relative;">
-        <img src="LEGAL-AI.png" alt="Legal Contract Intelligence Platform" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.7s cubic-bezier(0.4,0,0.2,1);filter:grayscale(0.3);">
+    <div class="proj-row-card">
+      <div class="proj-img">
+        <img src="LEGAL-AI.jpg" alt="Legal Contract Intelligence Platform">
       </div>
-      <div style="flex:1;padding:clamp(1.2rem,2vw,1.8rem);display:flex;flex-direction:column;justify-content:space-between;">
+      <div class="proj-body">
         <div>
           <div class="project-category"><i class="fas fa-file-contract"></i> Agentic AI · Multi-Model · MCP Server · LLMOps</div>
           <h3 style="font-family:'Orbitron',sans-serif;font-size:clamp(0.85rem,1.8vw,1.05rem);font-weight:700;color:var(--black);margin-bottom:0.6rem;line-height:1.3;text-transform:uppercase;">Legal Contract Intelligence Platform</h3>
@@ -514,11 +567,11 @@ footer{background:var(--off-black);border-top:1px solid rgba(255,255,255,0.1);pa
     </div>
 
     <!-- Project 4: Enterprise AI Decision Intelligence -->
-    <div style="display:flex;background:var(--white);border:1px solid rgba(0,0,0,0.1);overflow:hidden;transition:all 0.5s cubic-bezier(0.4,0,0.2,1);" class="proj-row-card">
-      <div style="width:48%;min-height:260px;flex-shrink:0;overflow:hidden;position:relative;">
-        <img src="ENTERPRISE-AI-DECISION.png" alt="Enterprise AI Decision Intelligence Platform" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.7s cubic-bezier(0.4,0,0.2,1);filter:grayscale(0.3);">
+    <div class="proj-row-card">
+      <div class="proj-img">
+        <img src="ENTERPRISE-AI-DECISION.jpg" alt="Enterprise AI Decision Intelligence Platform">
       </div>
-      <div style="flex:1;padding:clamp(1.2rem,2vw,1.8rem);display:flex;flex-direction:column;justify-content:space-between;">
+      <div class="proj-body">
         <div>
           <div class="project-category"><i class="fas fa-shield-alt"></i> Agentic AI · Governance · RAG · LLMOps</div>
           <h3 style="font-family:'Orbitron',sans-serif;font-size:clamp(0.85rem,1.8vw,1.05rem);font-weight:700;color:var(--black);margin-bottom:0.6rem;line-height:1.3;text-transform:uppercase;">Enterprise AI Decision Intelligence Platform</h3>
@@ -541,11 +594,11 @@ footer{background:var(--off-black);border-top:1px solid rgba(255,255,255,0.1);pa
     </div>
 
     <!-- Project 5: MedAssist -->
-    <div style="display:flex;background:var(--white);border:1px solid rgba(0,0,0,0.1);overflow:hidden;transition:all 0.5s cubic-bezier(0.4,0,0.2,1);" class="proj-row-card">
-      <div style="width:48%;min-height:260px;flex-shrink:0;overflow:hidden;position:relative;">
-        <img src="MEDASSIST.jpg" alt="MedAssist Clinical Triage Agent" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.7s cubic-bezier(0.4,0,0.2,1);filter:grayscale(0.3);">
+    <div class="proj-row-card">
+      <div class="proj-img">
+        <img src="MEDASSIST-TRIAGE.jpg" alt="MedAssist Clinical Triage Agent">
       </div>
-      <div style="flex:1;padding:clamp(1.2rem,2vw,1.8rem);display:flex;flex-direction:column;justify-content:space-between;">
+      <div class="proj-body">
         <div>
           <div class="project-category"><i class="fas fa-heartbeat"></i> Agentic AI · LoRA Fine-Tuning · Local Inference</div>
           <h3 style="font-family:'Orbitron',sans-serif;font-size:clamp(0.85rem,1.8vw,1.05rem);font-weight:700;color:var(--black);margin-bottom:0.6rem;line-height:1.3;text-transform:uppercase;">MedAssist — Clinical Triage Agent</h3>
@@ -568,11 +621,11 @@ footer{background:var(--off-black);border-top:1px solid rgba(255,255,255,0.1);pa
     </div>
 
     <!-- Project 6: Meeting Intelligence -->
-    <div style="display:flex;background:var(--white);border:1px solid rgba(0,0,0,0.1);overflow:hidden;transition:all 0.5s cubic-bezier(0.4,0,0.2,1);" class="proj-row-card">
-      <div style="width:48%;min-height:260px;flex-shrink:0;overflow:hidden;position:relative;">
-        <img src="AI-MEETING.avif" alt="AI Meeting Intelligence Platform" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.7s cubic-bezier(0.4,0,0.2,1);filter:grayscale(0.3);">
+    <div class="proj-row-card">
+      <div class="proj-img">
+        <img src="AI-MEETING.avif" alt="AI Meeting Intelligence Platform">
       </div>
-      <div style="flex:1;padding:clamp(1.2rem,2vw,1.8rem);display:flex;flex-direction:column;justify-content:space-between;">
+      <div class="proj-body">
         <div>
           <div class="project-category"><i class="fas fa-microphone"></i> Agentic AI · SaaS · Multi-Channel Automation</div>
           <h3 style="font-family:'Orbitron',sans-serif;font-size:clamp(0.85rem,1.8vw,1.05rem);font-weight:700;color:var(--black);margin-bottom:0.6rem;line-height:1.3;text-transform:uppercase;">AI Meeting Intelligence Platform</h3>
@@ -595,11 +648,11 @@ footer{background:var(--off-black);border-top:1px solid rgba(255,255,255,0.1);pa
     </div>
 
     <!-- Project 7: Network Multi-Agent -->
-    <div style="display:flex;background:var(--white);border:1px solid rgba(0,0,0,0.1);overflow:hidden;transition:all 0.5s cubic-bezier(0.4,0,0.2,1);" class="proj-row-card">
-      <div style="width:48%;min-height:260px;flex-shrink:0;overflow:hidden;position:relative;">
-        <img src="Network.webp" alt="Network Troubleshooting Multi-Agent" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.7s cubic-bezier(0.4,0,0.2,1);filter:grayscale(0.3);">
+    <div class="proj-row-card">
+      <div class="proj-img">
+        <img src="NETWORK-AGENT.jpg" alt="Network Troubleshooting Multi-Agent">
       </div>
-      <div style="flex:1;padding:clamp(1.2rem,2vw,1.8rem);display:flex;flex-direction:column;justify-content:space-between;">
+      <div class="proj-body">
         <div>
           <div class="project-category"><i class="fas fa-network-wired"></i> Multi-Agent · Autonomous Diagnostics · Automation</div>
           <h3 style="font-family:'Orbitron',sans-serif;font-size:clamp(0.85rem,1.8vw,1.05rem);font-weight:700;color:var(--black);margin-bottom:0.6rem;line-height:1.3;text-transform:uppercase;">Network Troubleshooting Multi-Agent System</h3>
@@ -616,6 +669,33 @@ footer{background:var(--off-black);border-top:1px solid rgba(255,255,255,0.1);pa
       </div>
     </div>
 
+    <!-- Project 8: ZenShine Assistant -->
+    <div class="proj-row-card">
+      <div class="proj-img">
+        <img src="ZENSHINE-ASSISTANT.jpg" alt="ZenShine Assistant — AI customer assistant for a home-cleaning business">
+      </div>
+      <div class="proj-body">
+        <div>
+          <div class="project-category"><i class="fas fa-comments"></i> Production SaaS · RAG · Claude Agent · AWS</div>
+          <h3 style="font-family:'Orbitron',sans-serif;font-size:clamp(0.85rem,1.8vw,1.05rem);font-weight:700;color:var(--black);margin-bottom:0.6rem;line-height:1.3;text-transform:uppercase;">ZenShine Assistant — AI Customer Assistant</h3>
+          <p style="font-size:clamp(0.78rem,1.5vw,0.85rem);color:var(--grey-600);line-height:1.75;margin-bottom:1rem;">Multi-tenant, multilingual AI assistant built to sit in front of paying customers. Claude answers grounded strictly in each business's own knowledge base, a deterministic engine quotes prices so the model never does arithmetic on money, and interested visitors become structured leads — all streamed live to a React chat widget and deployed on AWS with Terraform.</p>
+          <div class="project-metrics">
+            <div class="proj-metric"><div class="proj-metric-val">0</div><div class="proj-metric-label">LLM Math on Prices</div></div>
+            <div class="proj-metric"><div class="proj-metric-val">1 YAML</div><div class="proj-metric-label">To Launch a New Market</div></div>
+            <div class="proj-metric"><div class="proj-metric-val">39</div><div class="proj-metric-label">Backend Tests in CI</div></div>
+            <div class="proj-metric"><div class="proj-metric-val">~3 min</div><div class="proj-metric-label">Docker Quickstart</div></div>
+          </div>
+          <div class="project-tech">
+            <span class="tech-badge">Claude</span><span class="tech-badge">FastAPI</span><span class="tech-badge">Pinecone</span><span class="tech-badge">React + TS</span><span class="tech-badge">Redis</span><span class="tech-badge">DynamoDB</span><span class="tech-badge">Terraform</span><span class="tech-badge">AWS</span><span class="tech-badge">OpenTelemetry</span>
+          </div>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/manobhisriram/Zenshine-Assistant" target="_blank" rel="noopener" class="project-link">GitHub <i class="fab fa-github"></i></a>
+          <a href="#" class="project-link" style="background:transparent;color:var(--black);border:2px solid var(--black);" onclick="openModal('modal-zenshine');return false;">Case Study <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+
   </div>
 </section>
 
@@ -624,6 +704,170 @@ footer{background:var(--off-black);border-top:1px solid rgba(255,255,255,0.1);pa
     <path d="M0,0 L1440,0 L1440,26 C1280,44 1140,6 980,28 C840,46 700,10 560,30 C420,50 300,8 180,26 C80,40 30,20 0,30 Z" fill="#000000"/>
   </svg>
 </div>
+
+<!-- OPEN SOURCE -->
+<section class="os-section" id="opensource">
+  <div class="os-inner">
+    <div class="section-header">
+      <div class="section-label" style="color:var(--grey-400);"><span class="line"></span> Open Source · Oct – Dec 2026</div>
+      <h2 class="section-title" style="color:var(--white);">Open Source <em>Contributions</em></h2>
+      <p class="section-desc" style="color:var(--grey-400);">Fixes merged into the AI frameworks other engineers build on — RAG and vector-database infrastructure, LLM evaluation, AI observability and agent tooling. Every bug reproduced on main first, and every code fix shipped with a regression test that fails without it and passes with it.</p>
+    </div>
+
+    <div class="os-stats">
+      <div class="os-stat"><div class="os-stat-num">15</div><div class="os-stat-label">Merged Pull Requests</div></div>
+      <div class="os-stat"><div class="os-stat-num">4</div><div class="os-stat-label">Repositories With My Code</div></div>
+      <div class="os-stat"><div class="os-stat-num">77K+</div><div class="os-stat-label">Combined GitHub Stars</div></div>
+      <div class="os-stat"><div class="os-stat-num">6</div><div class="os-stat-label">Bugs I Reported, Then Fixed</div></div>
+    </div>
+
+    <div class="os-grid">
+      <!-- txtai -->
+      <div class="os-card">
+        <div class="os-card-head">
+          <div class="os-repo">txtai</div>
+          <div class="os-stars"><i class="fas fa-star"></i>13.7k</div>
+        </div>
+        <p class="os-repo-desc">neuml/txtai — all-in-one AI framework for semantic search, LLM orchestration and RAG.</p>
+        <div class="os-chip">13 / 13 PRs merged</div>
+        <ul class="os-list">
+          <li><strong>Data integrity:</strong> DuckDB kept the old transaction open after saving to the same path, so unsaved changes were persisted later — fixed by starting a fresh transaction. <a href="https://github.com/neuml/txtai/pull/1706" target="_blank" rel="noopener">#1706</a></li>
+          <li><strong>Root-caused a Windows file lock:</strong> save after reindex failed because a BM25 ↔ Terms reference cycle kept the old index open. The maintainer reopened the PR, called the original approach the right one, and merged it. <a href="https://github.com/neuml/txtai/pull/1708" target="_blank" rel="noopener">#1708</a></li>
+          <li><strong>Silent correctness:</strong> <code>delete()</code> did nothing when only subindexes were enabled, so deleted documents stayed searchable. <a href="https://github.com/neuml/txtai/pull/1726" target="_blank" rel="noopener">#1726</a></li>
+          <li><strong>OpenAI-compatible API:</strong> audio endpoints returned JSON for <code>response_format=text</code>, breaking OpenAI SDK clients. <a href="https://github.com/neuml/txtai/pull/1728" target="_blank" rel="noopener">#1728</a></li>
+          <li><strong>Performance:</strong> reindex dropped SQL expression indexes, and the RDBMS graph reprocessed every node on each upsert. <a href="https://github.com/neuml/txtai/pull/1716" target="_blank" rel="noopener">#1716</a> · <a href="https://github.com/neuml/txtai/pull/1710" target="_blank" rel="noopener">#1710</a></li>
+        </ul>
+        <div class="os-links">
+          <button class="os-link solid" onclick="openModal('modal-txtai')">All 13 PRs <i class="fas fa-arrow-right"></i></button>
+          <a class="os-link" href="https://github.com/neuml/txtai/pulls?q=is%3Apr+author%3Amanobhisriram" target="_blank" rel="noopener">On GitHub <i class="fab fa-github"></i></a>
+        </div>
+      </div>
+
+      <!-- DeepEval -->
+      <div class="os-card">
+        <div class="os-card-head">
+          <div class="os-repo">DeepEval</div>
+          <div class="os-stars"><i class="fas fa-star"></i>19.8k</div>
+        </div>
+        <p class="os-repo-desc">confident-ai/deepeval — the LLM evaluation framework.</p>
+        <div class="os-chip">Merged</div>
+        <ul class="os-list">
+          <li>Six Ragas metric classes had <strong>gpt-3.5-turbo hardcoded as their default model</strong> — a model being shut down on Oct 23. Every user relying on the default would have seen their evaluations break.</li>
+          <li>Removed the hardcoded default so the metrics use the framework's configured model, with a dedicated test file. <strong>+39 / −10.</strong></li>
+        </ul>
+        <div class="os-links">
+          <a class="os-link solid" href="https://github.com/confident-ai/deepeval/pull/3407" target="_blank" rel="noopener">PR #3407 <i class="fab fa-github"></i></a>
+          <a class="os-link" href="https://github.com/confident-ai/deepeval/issues/3404" target="_blank" rel="noopener">Issue #3404</a>
+        </div>
+      </div>
+
+      <!-- Arize Phoenix -->
+      <div class="os-card">
+        <div class="os-card-head">
+          <div class="os-repo">Arize Phoenix</div>
+          <div class="os-stars"><i class="fas fa-star"></i>12.5k</div>
+        </div>
+        <p class="os-repo-desc">Arize-ai/phoenix — AI observability and evaluation platform.</p>
+        <div class="os-chip">Merged</div>
+        <ul class="os-list">
+          <li>Experiment compare views never colored evaluator scores by <strong>optimization direction</strong> (higher-is-better vs lower-is-better).</li>
+          <li>Root cause: three GraphQL queries were missing <code>__typename</code>, so Relay flattened the <code>outputConfigs</code> union and lost the direction field. Fixed the queries, regenerated the Relay artifacts and updated the UI utilities — <strong>React + TypeScript + GraphQL, 8 files.</strong></li>
+        </ul>
+        <div class="os-links">
+          <a class="os-link solid" href="https://github.com/Arize-ai/phoenix/pull/16750" target="_blank" rel="noopener">PR #16750 <i class="fab fa-github"></i></a>
+          <a class="os-link" href="https://github.com/Arize-ai/phoenix/issues/16687" target="_blank" rel="noopener">Issue #16687</a>
+        </div>
+      </div>
+
+      <!-- Composio -->
+      <div class="os-card">
+        <div class="os-card-head">
+          <div class="os-repo">Composio</div>
+          <div class="os-stars"><i class="fas fa-star"></i>31.4k</div>
+        </div>
+        <p class="os-repo-desc">ComposioHQ/composio — tool and auth platform for AI agents.</p>
+        <div class="os-chip">Co-author · merged via #5126</div>
+        <ul class="os-list">
+          <li><strong>Security / correctness fix in the agent CLI:</strong> with several accounts connected and none chosen, <code>composio execute</code> and <code>proxy</code> silently picked one — so agent tool calls could run against the wrong user. The fix fails closed and lists the candidate accounts and how to pick one. <strong>TypeScript, +262 / −13.</strong></li>
+          <li>A maintainer merged it through #5126 with co-author credit. I then found the same bug in <code>composio listen</code>, reported it, and it was fixed in <a href="https://github.com/ComposioHQ/composio/pull/5122" target="_blank" rel="noopener">#5122</a>.</li>
+        </ul>
+        <div class="os-links">
+          <a class="os-link solid" href="https://github.com/ComposioHQ/composio/pull/5126" target="_blank" rel="noopener">PR #5126 <i class="fab fa-github"></i></a>
+          <a class="os-link" href="https://github.com/ComposioHQ/composio/pull/4745" target="_blank" rel="noopener">My PR #4745</a>
+          <a class="os-link" href="https://github.com/ComposioHQ/composio/issues/4797" target="_blank" rel="noopener">Issue #4797</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- In progress -->
+    <div class="os-subhead"><i class="fas fa-code-branch"></i> In Progress</div>
+    <div class="os-row">
+      <div class="os-row-main">
+        <div class="os-row-title"><a href="https://github.com/neuml/staticvectors/pull/7" target="_blank" rel="noopener">staticvectors · PR #7</a></div>
+        <div class="os-row-desc">On NumPy &lt; 2 the FNV hash was promoted to int64, producing negative seeds and wrong out-of-vocabulary buckets. Keeps the hash 32-bit. The maintainer has signed off and is holding merges for the next release.</div>
+      </div>
+      <div class="os-pill">Awaiting release</div>
+    </div>
+    <div class="os-row">
+      <div class="os-row-main">
+        <div class="os-row-title"><a href="https://github.com/pytorch/pytorch/issues/206213" target="_blank" rel="noopener">PyTorch · Issue #206213</a></div>
+        <div class="os-row-desc">Found that <code>nn.init.sparse_</code> ignores the RNG generator you pass in, so seeded initialization isn't reproducible — labeled a silent-correctness bug. Fix and test are ready on my fork.</div>
+      </div>
+      <div class="os-pill">In triage</div>
+    </div>
+    <div class="os-row">
+      <div class="os-row-main">
+        <div class="os-row-title"><a href="https://github.com/pytorch/pytorch/issues/112395#issuecomment-7037691113" target="_blank" rel="noopener">PyTorch · Issue #112395</a></div>
+        <div class="os-row-desc">Technical analysis and a proposed fix for a long-standing bug in legacy <code>torch.load</code> of untyped storage, with a 20-case test on my fork.</div>
+      </div>
+      <div class="os-pill">Awaiting maintainer</div>
+    </div>
+    <div class="os-row">
+      <div class="os-row-main">
+        <div class="os-row-title"><a href="https://github.com/neuml/txtai/issues/1711" target="_blank" rel="noopener">txtai · Issue #1711</a></div>
+        <div class="os-row-desc">Topic modeling on the RDBMS graph backend fails (louvain / greedy / lpa) and topics aren't saved.</div>
+      </div>
+      <div class="os-pill">Open</div>
+    </div>
+
+    <!-- Bug research -->
+    <div class="os-subhead"><i class="fas fa-bug"></i> Bug Research · LangGraph (45.6k <i class="fas fa-star" style="font-size:0.65rem;"></i>)</div>
+    <p class="os-subnote">LangGraph only accepts PRs from contributors assigned to the linked issue, so my work here is finding and analysing bugs.</p>
+    <div class="os-row">
+      <div class="os-row-main">
+        <div class="os-row-title"><a href="https://github.com/langchain-ai/langgraph/issues/9266" target="_blank" rel="noopener">Issue #9266 — PostgresStore filter bug</a></div>
+        <div class="os-row-desc">Found an unreported bug by differential testing: ran ~25 identical operations against InMemoryStore, SqliteStore and PostgresStore and compared results. Nested-dict filters crash with <code>ValueError: Unsupported operator</code>.</div>
+      </div>
+      <div class="os-pill">Filed by me</div>
+    </div>
+    <div class="os-row">
+      <div class="os-row-main">
+        <div class="os-row-title"><a href="https://github.com/langchain-ai/langgraph/issues/8786#issuecomment-6085940298" target="_blank" rel="noopener">Issue #8786 — SqliteStore filters</a></div>
+        <div class="os-row-desc">Showed with tests that the fix proposed by three other contributors would turn a crash into silently wrong results, and publicly retracted my own earlier suggestion with evidence.</div>
+      </div>
+      <div class="os-pill">Analysis</div>
+    </div>
+    <div class="os-row">
+      <div class="os-row-main">
+        <div class="os-row-title"><a href="https://github.com/langchain-ai/langgraph/issues/8157#issuecomment-6086838731" target="_blank" rel="noopener">Issue #8157 — checkpoint serializer</a></div>
+        <div class="os-row-desc">Showed that a "closed" bug — a bounded deque losing its maxlen on round-trip — was still live on main.</div>
+      </div>
+      <div class="os-pill">Triage</div>
+    </div>
+    <div class="os-row">
+      <div class="os-row-main">
+        <div class="os-row-title"><a href="https://github.com/langchain-ai/langgraph/issues/9254#issuecomment-6333832346" target="_blank" rel="noopener">Issue #9254 — CLI registry port parsing</a></div>
+        <div class="os-row-desc">Wrote and tested a fix (3 unit tests) so a registry <code>host:port</code> is no longer mistaken for an image tag. Ready on my fork, waiting for assignment.</div>
+      </div>
+      <div class="os-pill">Fix ready</div>
+    </div>
+
+    <div class="os-cta">
+      <a href="https://github.com/pulls?q=is%3Apr+author%3Amanobhisriram+is%3Amerged" target="_blank" rel="noopener" class="btn btn-white">See All Merged PRs <i class="fab fa-github"></i></a>
+      <a href="https://github.com/manobhisriram" target="_blank" rel="noopener" class="btn btn-outline">GitHub Profile <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </div>
+</section>
 
 <!-- CAPABILITIES -->
 <section class="section-black" id="capabilities">
@@ -831,29 +1075,79 @@ footer{background:var(--off-black);border-top:1px solid rgba(255,255,255,0.1);pa
     <div class="section-header">
       <div class="section-label" style="color:var(--grey-400);"><span class="line"></span> Credentials</div>
       <h2 class="section-title" style="color:var(--white);">Certifications <em>&amp; Education</em></h2>
+      <p class="section-desc" style="color:var(--grey-400);">Four Anthropic Claude certifications — from Associate through Architect Professional — alongside AWS and Microsoft AI credentials.</p>
     </div>
+
+    <div class="cert-group-label"><i class="fas fa-asterisk" style="color:var(--claude);"></i> Anthropic · Claude Certified <span class="cert-group-count">4</span></div>
+    <div class="cc-grid">
+      <div class="cc-card">
+        <div class="cc-top">
+          <div class="cc-mark"><i class="fas fa-asterisk"></i></div>
+          <div class="cc-level pro">Professional</div>
+        </div>
+        <div class="cc-name">Claude Certified Architect</div>
+        <div class="cc-meta">Anthropic · Issued Nov 27, 2026</div>
+        <a class="cc-verify" href="https://www.credly.com/badges/5033a4e7-c226-49ca-9aaa-b36f35c5242b" target="_blank" rel="noopener">Verify on Credly <i class="fas fa-arrow-up-right-from-square"></i></a>
+      </div>
+      <div class="cc-card">
+        <div class="cc-top">
+          <div class="cc-mark"><i class="fas fa-asterisk"></i></div>
+          <div class="cc-level">Foundations</div>
+        </div>
+        <div class="cc-name">Claude Certified Architect</div>
+        <div class="cc-meta">Anthropic · Issued Nov 26, 2026</div>
+        <a class="cc-verify" href="https://www.credly.com/badges/eaae4503-0a4c-43eb-ac93-b873a4e2a838" target="_blank" rel="noopener">Verify on Credly <i class="fas fa-arrow-up-right-from-square"></i></a>
+      </div>
+      <div class="cc-card">
+        <div class="cc-top">
+          <div class="cc-mark"><i class="fas fa-asterisk"></i></div>
+          <div class="cc-level">Foundations</div>
+        </div>
+        <div class="cc-name">Claude Certified Developer</div>
+        <div class="cc-meta">Anthropic · Issued Nov 24, 2026</div>
+        <a class="cc-verify" href="https://www.credly.com/badges/da674801-357c-4fa0-9753-6b594fd8586c" target="_blank" rel="noopener">Verify on Credly <i class="fas fa-arrow-up-right-from-square"></i></a>
+      </div>
+      <div class="cc-card">
+        <div class="cc-top">
+          <div class="cc-mark"><i class="fas fa-asterisk"></i></div>
+          <div class="cc-level">Foundations</div>
+        </div>
+        <div class="cc-name">Claude Certified Associate</div>
+        <div class="cc-meta">Anthropic · Issued Nov 24, 2026</div>
+        <a class="cc-verify" href="https://www.credly.com/badges/44341299-49de-4b23-b7f8-2431dad2d9b6" target="_blank" rel="noopener">Verify on Credly <i class="fas fa-arrow-up-right-from-square"></i></a>
+      </div>
+    </div>
+
+    <div class="cert-group-label"><i class="fas fa-cloud"></i> Cloud &amp; AI Platforms <span class="cert-group-count" style="color:var(--grey-200);">3</span></div>
+    <div class="cc-grid three">
+      <div class="cc-card azure">
+        <div class="cc-top">
+          <div class="cc-mark"><i class="fab fa-microsoft"></i></div>
+          <div class="cc-level pro">Associate</div>
+        </div>
+        <div class="cc-name">Azure AI Developer Associate</div>
+        <div class="cc-meta">Microsoft Certified · 2026</div>
+      </div>
+      <div class="cc-card aws">
+        <div class="cc-top">
+          <div class="cc-mark"><i class="fab fa-aws"></i></div>
+          <div class="cc-level">Foundational</div>
+        </div>
+        <div class="cc-name">AWS Certified AI Practitioner</div>
+        <div class="cc-meta">Amazon Web Services · 2026</div>
+      </div>
+      <div class="cc-card aws">
+        <div class="cc-top">
+          <div class="cc-mark"><i class="fab fa-aws"></i></div>
+          <div class="cc-level">Foundational</div>
+        </div>
+        <div class="cc-name">AWS Certified Cloud Practitioner</div>
+        <div class="cc-meta">Amazon Web Services · 2023</div>
+      </div>
+    </div>
+
+    <div class="cert-group-label"><i class="fas fa-graduation-cap"></i> Education</div>
     <div class="certs-grid">
-      <div class="cert-card">
-        <div class="cert-icon"><i class="fab fa-microsoft"></i></div>
-        <div class="cert-body">
-          <div class="cert-name">Azure AI Developer Associate</div>
-          <div class="cert-issuer">Microsoft Certified · 2026</div>
-        </div>
-      </div>
-      <div class="cert-card">
-        <div class="cert-icon"><i class="fab fa-aws"></i></div>
-        <div class="cert-body">
-          <div class="cert-name">AWS Certified AI Practitioner</div>
-          <div class="cert-issuer">Amazon Web Services · 2026</div>
-        </div>
-      </div>
-      <div class="cert-card">
-        <div class="cert-icon"><i class="fab fa-aws"></i></div>
-        <div class="cert-body">
-          <div class="cert-name">AWS Certified Cloud Practitioner</div>
-          <div class="cert-issuer">Amazon Web Services · 2023</div>
-        </div>
-      </div>
       <div class="cert-card">
         <div class="cert-icon"><i class="fas fa-graduation-cap"></i></div>
         <div class="cert-body">
@@ -933,6 +1227,7 @@ footer{background:var(--off-black);border-top:1px solid rgba(255,255,255,0.1);pa
     <div style="display:flex;justify-content:center;gap:2rem;flex-wrap:wrap;margin-bottom:1.5rem;">
       <a href="#experience" style="font-family:'JetBrains Mono',monospace;font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--grey-600);text-decoration:none;">Experience</a>
       <a href="#projects" style="font-family:'JetBrains Mono',monospace;font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--grey-600);text-decoration:none;">Projects</a>
+      <a href="#opensource" style="font-family:'JetBrains Mono',monospace;font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--grey-600);text-decoration:none;">Open Source</a>
       <a href="#tech" style="font-family:'JetBrains Mono',monospace;font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--grey-600);text-decoration:none;">Tech Stack</a>
       <a href="#contact" style="font-family:'JetBrains Mono',monospace;font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--grey-600);text-decoration:none;">Contact</a>
     </div>
@@ -1267,6 +1562,111 @@ footer{background:var(--off-black);border-top:1px solid rgba(255,255,255,0.1);pa
   </div>
 </div>
 
+<!-- MODAL: ZenShine Assistant -->
+<div class="modal-overlay" id="modal-zenshine">
+  <button class="modal-close" onclick="closeModal('modal-zenshine')"><i class="fas fa-times"></i></button>
+  <div class="modal-body">
+    <div class="modal-tag"><span class="line"></span> Production SaaS · RAG · Claude Agent · AWS</div>
+    <h1 class="modal-title">ZenShine Assistant</h1>
+    <p class="modal-subtitle">A production-grade, multi-tenant, multilingual AI customer assistant — the kind of chatbot a company would actually put in front of paying customers, not a weekend demo. Grounded answers, accurate pricing and qualified leads, out of the box. It replaced an earlier Streamlit + Groq + Qdrant prototype with something built to survive real customer traffic.</p>
+    <div class="modal-image"><img src="ZENSHINE-ASSISTANT.jpg" alt="ZenShine Assistant" style="object-fit:contain;opacity:1;background:#fff;"></div>
+    <div class="modal-metrics-grid">
+      <div class="modal-metric"><div class="modal-metric-val">0</div><div class="modal-metric-label">LLM Arithmetic on Prices</div></div>
+      <div class="modal-metric"><div class="modal-metric-val">1 YAML</div><div class="modal-metric-label">Config Per New Market</div></div>
+      <div class="modal-metric"><div class="modal-metric-val">39</div><div class="modal-metric-label">Backend Tests</div></div>
+      <div class="modal-metric"><div class="modal-metric-val">~3 min</div><div class="modal-metric-label">Docker Quickstart</div></div>
+    </div>
+    <div class="modal-section">
+      <div class="modal-section-title">The Problem</div>
+      <ul class="modal-list">
+        <li>Customers ask the same questions all day — and a generic chatbot will <strong>hallucinate policies</strong> it was never told.</li>
+        <li>Pricing mistakes cost money and trust. Letting an LLM do arithmetic on money is a liability.</li>
+        <li>Interested visitors get lost in chat transcripts instead of reaching the sales team.</li>
+        <li>Every new brand or market usually means new code — and the first real traffic spike exposes everything a prototype skipped.</li>
+      </ul>
+    </div>
+    <div class="modal-section">
+      <div class="modal-section-title">What Was Built</div>
+      <ul class="modal-list">
+        <li><strong>Grounded answers:</strong> Pinecone-hosted multilingual-e5-large embeddings with bge-reranker-v2-m3 reranking, per-tenant namespaces and score thresholds. Retrieved text is treated as untrusted data.</li>
+        <li><strong>Claude agent:</strong> streaming Anthropic Messages API with a tool-use loop, prompt caching on the static system block, an automatic fallback model and a circuit breaker.</li>
+        <li><strong>Correct prices:</strong> a <code>calculate_quote</code> tool backed by a deterministic engine driven by per-tenant YAML — the model never does price arithmetic.</li>
+        <li><strong>Lead capture:</strong> a <code>request_callback</code> tool with consent and phone validation, stored in DynamoDB with TTL expiry and alerted to the sales team over SNS.</li>
+        <li><strong>Many markets, no code changes:</strong> each market is one YAML file (services, prices, currency, locale, UI copy) plus a knowledge folder.</li>
+        <li><strong>Live chat UI:</strong> React + Vite + TypeScript widget streaming every reply over SSE through CloudFront and the ALB.</li>
+      </ul>
+    </div>
+    <div class="modal-section">
+      <div class="modal-section-title">Production Hardening</div>
+      <ul class="modal-list">
+        <li><strong>Scale:</strong> stateless tasks, Redis-backed sessions and rate limits, autoscaling on CPU and requests per target.</li>
+        <li><strong>Security:</strong> WAF with managed rules and per-IP rate limits, origin locked to CloudFront, least-privilege IAM, secrets in Secrets Manager, PII-masked logs, prompt-injection defences and strict headers.</li>
+        <li><strong>Observability:</strong> structured JSON logs, CloudWatch EMF metrics (time-to-first-token, tokens, cache hits, fallbacks), Prometheus <code>/metrics</code>, OpenTelemetry traces, dashboards and alarms.</li>
+        <li><strong>Delivery:</strong> the whole AWS stack in Terraform; GitHub Actions CI (lint, types, tests, build, image scan) and keyless OIDC deploys with rollback, plus weekly security scans.</li>
+        <li><strong>Quality gates:</strong> ruff, mypy and 39 backend tests — including the real Anthropic SDK against a mocked wire stream, DynamoDB via moto and Redis via fakeredis — plus frontend type checks and tests, and a k6 load test.</li>
+      </ul>
+    </div>
+    <div class="modal-section">
+      <div class="modal-section-title">Tech Stack</div>
+      <div class="modal-stack">
+        <span class="modal-stack-badge">Claude (Anthropic)</span><span class="modal-stack-badge">FastAPI</span><span class="modal-stack-badge">Python 3.11</span><span class="modal-stack-badge">Pinecone</span><span class="modal-stack-badge">multilingual-e5-large</span><span class="modal-stack-badge">bge-reranker-v2-m3</span><span class="modal-stack-badge">React</span><span class="modal-stack-badge">TypeScript</span><span class="modal-stack-badge">Vite</span><span class="modal-stack-badge">Redis</span><span class="modal-stack-badge">DynamoDB</span><span class="modal-stack-badge">SNS</span><span class="modal-stack-badge">CloudFront</span><span class="modal-stack-badge">ALB</span><span class="modal-stack-badge">WAF</span><span class="modal-stack-badge">Secrets Manager</span><span class="modal-stack-badge">CloudWatch</span><span class="modal-stack-badge">Prometheus</span><span class="modal-stack-badge">OpenTelemetry</span><span class="modal-stack-badge">Terraform</span><span class="modal-stack-badge">Docker</span><span class="modal-stack-badge">GitHub Actions</span><span class="modal-stack-badge">k6</span>
+      </div>
+    </div>
+    <div style="margin-top:2rem;">
+      <a href="https://github.com/manobhisriram/Zenshine-Assistant" target="_blank" rel="noopener" class="project-link" style="background:var(--white);color:var(--black);border-color:var(--white);">View on GitHub <i class="fab fa-github"></i></a>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: txtai contributions -->
+<div class="modal-overlay" id="modal-txtai">
+  <button class="modal-close" onclick="closeModal('modal-txtai')"><i class="fas fa-times"></i></button>
+  <div class="modal-body">
+    <div class="modal-tag"><span class="line"></span> Open Source · neuml/txtai · 13.7k ★</div>
+    <h1 class="modal-title">txtai — 13 of 13 PRs Merged</h1>
+    <p class="modal-subtitle">Bug fixes across txtai's storage layers, scoring, graph backend, embeddings core, OpenAI-compatible API and documentation. Five of these bugs I found and reported myself before fixing them.</p>
+    <div class="modal-metrics-grid">
+      <div class="modal-metric"><div class="modal-metric-val">13 / 13</div><div class="modal-metric-label">PRs Merged</div></div>
+      <div class="modal-metric"><div class="modal-metric-val">5</div><div class="modal-metric-label">Bugs Found &amp; Reported by Me</div></div>
+      <div class="modal-metric"><div class="modal-metric-val">100%</div><div class="modal-metric-label">Test Coverage Required by CI</div></div>
+    </div>
+    <div class="modal-section">
+      <div class="modal-section-title">Code Fixes</div>
+      <ul class="modal-list">
+        <li><a href="https://github.com/neuml/txtai/pull/1327" target="_blank" rel="noopener">#1327</a> <strong>Agent BashTool encoding.</strong> Command output was decoded with the system locale (e.g. cp1252 on Windows), so non-ASCII output came back garbled or crashed. Now decoded as UTF-8, with a regression test. <span class="pr-date">Oct 4</span></li>
+        <li><a href="https://github.com/neuml/txtai/pull/1687" target="_blank" rel="noopener">#1687</a> <strong>Workflow task select patterns</strong> with uppercase letters never matched. Found and reported by me (<a href="https://github.com/neuml/txtai/issues/1686" target="_blank" rel="noopener">#1686</a>); kept to a one-line case-insensitive fix at the maintainer's request. <span class="pr-date">Nov 26</span></li>
+        <li><a href="https://github.com/neuml/txtai/pull/1706" target="_blank" rel="noopener">#1706</a> <strong>DuckDB data integrity.</strong> After saving to the same path DuckDB stayed in the old transaction, so unsaved changes were persisted later. Now starts a fresh transaction. Reported by me (<a href="https://github.com/neuml/txtai/issues/1705" target="_blank" rel="noopener">#1705</a>). <span class="pr-date">Nov 30</span></li>
+        <li><a href="https://github.com/neuml/txtai/pull/1708" target="_blank" rel="noopener">#1708</a> <strong>Save after reindex failed on Windows.</strong> Traced to a BM25 ↔ Terms reference cycle that kept the old scoring index's file locked. The maintainer reopened the PR, called the original approach the right one, and merged it with his own commits. Reported by me (<a href="https://github.com/neuml/txtai/issues/1707" target="_blank" rel="noopener">#1707</a>). <span class="pr-date">Nov 28</span></li>
+        <li><a href="https://github.com/neuml/txtai/pull/1710" target="_blank" rel="noopener">#1710</a> <strong>RDBMS graph backend</strong> didn't persist attribute removal, so every upsert reprocessed every node. Reported by me (<a href="https://github.com/neuml/txtai/issues/1709" target="_blank" rel="noopener">#1709</a>). <span class="pr-date">Nov 28</span></li>
+        <li><a href="https://github.com/neuml/txtai/pull/1716" target="_blank" rel="noopener">#1716</a> <strong>Reindex dropped SQL expression indexes</strong> on the sections table, silently slowing queries. Now recreated after reindex. Reported by me (<a href="https://github.com/neuml/txtai/issues/1715" target="_blank" rel="noopener">#1715</a>). <span class="pr-date">Nov 28</span></li>
+        <li><a href="https://github.com/neuml/txtai/pull/1726" target="_blank" rel="noopener">#1726</a> <strong><code>delete()</code> did nothing</strong> when only subindexes were enabled, so deleted documents stayed searchable. <span class="pr-date">Nov 29</span></li>
+        <li><a href="https://github.com/neuml/txtai/pull/1727" target="_blank" rel="noopener">#1727</a> <strong>Empty sparse scoring index:</strong> <code>count()</code> and <code>search()</code> now return empty results instead of crashing. <span class="pr-date">Nov 29</span></li>
+        <li><a href="https://github.com/neuml/txtai/pull/1728" target="_blank" rel="noopener">#1728</a> <strong>OpenAI-compatible API:</strong> audio endpoints now return plain text for <code>response_format=text</code>, matching the OpenAI spec instead of breaking SDK clients. <span class="pr-date">Nov 29</span></li>
+        <li><a href="https://github.com/neuml/txtai/pull/1729" target="_blank" rel="noopener">#1729</a> <strong>Console</strong> now exits cleanly at end of input (Ctrl-D or piped input) instead of failing. <span class="pr-date">Nov 29</span></li>
+      </ul>
+    </div>
+    <div class="modal-section">
+      <div class="modal-section-title">Documentation</div>
+      <ul class="modal-list">
+        <li><a href="https://github.com/neuml/txtai/pull/1723" target="_blank" rel="noopener">#1723</a> Fixed incorrect code examples across 10 workflow-task doc pages and one docstring. <span class="pr-date">Nov 29</span></li>
+        <li><a href="https://github.com/neuml/txtai/pull/1724" target="_blank" rel="noopener">#1724</a> Fixed broken examples: wrong pipeline names, tokenizer usage, indexing and query syntax, cloud port. <span class="pr-date">Nov 29</span></li>
+        <li><a href="https://github.com/neuml/txtai/pull/1725" target="_blank" rel="noopener">#1725</a> Typos and stale LLM/RAG links across 11 files, plus corrected autoid and sparse-model configuration docs. <span class="pr-date">Nov 29</span></li>
+      </ul>
+    </div>
+    <div class="modal-section">
+      <div class="modal-section-title">How I Worked</div>
+      <ul class="modal-list">
+        <li>Reproduced every bug against master before writing a fix.</li>
+        <li>Every code fix came with a regression test, proven to fail without the fix and pass with it.</li>
+        <li>Followed the project's rules: tests in existing classes in alphabetical order, black and pylint clean, and 100% CI coverage.</li>
+      </ul>
+    </div>
+    <div style="margin-top:2rem;">
+      <a href="https://github.com/neuml/txtai/pulls?q=is%3Apr+author%3Amanobhisriram" target="_blank" rel="noopener" class="project-link" style="background:var(--white);color:var(--black);border-color:var(--white);">View on GitHub <i class="fab fa-github"></i></a>
+    </div>
+  </div>
+</div>
+
 <!-- JAVASCRIPT -->
 <script>
 const scrollProgress = document.getElementById('scrollProgress');
@@ -1402,7 +1802,7 @@ const observer=new IntersectionObserver((entries)=>{
   });
 },{threshold:0.1});
 
-document.querySelectorAll('.exp-card,.project-card,.cap-card,.cert-card,.tech-row,.proj-row-card').forEach(el=>{
+document.querySelectorAll('.exp-card,.project-card,.cap-card,.cert-card,.tech-row,.proj-row-card,.os-card').forEach(el=>{
   el.style.opacity='0';
   el.style.transform='translateY(30px)';
   el.style.transition='opacity 0.6s ease, transform 0.6s ease';
