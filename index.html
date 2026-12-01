@@ -268,6 +268,33 @@ footer{background:var(--off-black);border-top:1px solid rgba(255,255,255,0.1);pa
 .modal-image img{width:100%;height:100%;object-fit:cover;opacity:0.7;}
 .modal-image-placeholder{color:rgba(255,255,255,0.15);font-family:'Orbitron',sans-serif;font-size:0.75rem;letter-spacing:0.2em;text-transform:uppercase;}
 
+/* HERO PORTRAIT */
+.hero-container{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(2rem,5vw,5rem);align-items:center;}
+.hero-portrait{justify-self:end;align-self:start;margin-top:clamp(4rem,9vw,8.5rem);position:relative;width:min(100%,380px);opacity:0;animation:fadeInUp 1s ease forwards 0.7s;}
+.hero-portrait::before{content:'';position:absolute;inset:-18%;background:radial-gradient(circle,rgba(255,255,255,0.09),transparent 62%);pointer-events:none;z-index:-1;}
+.portrait-frame{position:relative;aspect-ratio:1/1;isolation:isolate;}
+.portrait-frame::before{content:'';position:absolute;inset:16px -16px -16px 16px;border:1px solid rgba(255,255,255,0.22);z-index:-1;}
+.portrait-frame img{width:100%;height:100%;object-fit:cover;display:block;border:1px solid rgba(255,255,255,0.18);filter:grayscale(0.12) contrast(1.03);transition:filter 0.5s;}
+.hero-portrait:hover .portrait-frame img{filter:none;}
+.portrait-frame::after{content:'';position:absolute;left:1px;right:1px;bottom:1px;height:45%;background:linear-gradient(to top,rgba(0,0,0,0.88),transparent);pointer-events:none;}
+.pc{position:absolute;width:22px;height:22px;border-color:var(--white);border-style:solid;border-width:0;z-index:2;}
+.pc.tl{top:-8px;left:-8px;border-top-width:2px;border-left-width:2px;}
+.pc.tr{top:-8px;right:-8px;border-top-width:2px;border-right-width:2px;}
+.pc.bl{bottom:-8px;left:-8px;border-bottom-width:2px;border-left-width:2px;}
+.pc.br{bottom:-8px;right:-8px;border-bottom-width:2px;border-right-width:2px;}
+.portrait-caption{position:absolute;left:1.2rem;right:1.2rem;bottom:1.1rem;z-index:1;}
+.portrait-name{font-family:'Orbitron',sans-serif;font-size:clamp(0.95rem,1.6vw,1.15rem);font-weight:900;text-transform:uppercase;letter-spacing:0.04em;}
+.portrait-role{font-family:'JetBrains Mono',monospace;font-size:0.64rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--grey-200);margin-top:0.35rem;}
+.portrait-status{position:absolute;top:-16px;right:-28px;z-index:3;display:inline-flex;align-items:center;gap:0.55rem;background:var(--white);color:var(--black);font-family:'JetBrains Mono',monospace;font-size:0.62rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;padding:0.5rem 0.85rem;box-shadow:0 10px 30px rgba(0,0,0,0.5);}
+.portrait-status .wb-dot{width:7px;height:7px;background:#16A34A;box-shadow:0 0 8px #16A34A;}
+.portrait-meta{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:2.2rem;font-family:'JetBrains Mono',monospace;font-size:0.64rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--grey-400);}
+.portrait-meta i{margin-right:0.4rem;color:var(--white);}
+@media (max-width:1000px){
+  .hero-container{grid-template-columns:1fr;}
+  .hero-portrait{order:-1;justify-self:start;width:min(70%,260px);margin:1.5rem 0 1rem 0.5rem;}
+  .portrait-status{right:-20px;}
+  .portrait-meta{display:none;}
+}
 /* OPEN SOURCE */
 .os-section{background:var(--black);color:var(--white);padding:clamp(4rem,10vw,7rem) 6%;border-bottom:1px solid rgba(255,255,255,0.08);}
 .os-inner{max-width:1320px;margin:0 auto;}
@@ -386,6 +413,7 @@ footer{background:var(--off-black);border-top:1px solid rgba(255,255,255,0.1);pa
 <section class="hero">
   <canvas id="hero-canvas"></canvas>
   <div class="hero-container">
+    <div class="hero-text">
     <div class="hero-badge">
       <div class="dot"></div>
       <span>AI Engineer &nbsp;•&nbsp; Agentic AI Systems &nbsp;•&nbsp; LLM Orchestration</span>
@@ -415,6 +443,23 @@ footer{background:var(--off-black);border-top:1px solid rgba(255,255,255,0.1);pa
       <div class="stat-item">
         <div class="stat-num">13K+</div>
         <div class="stat-label">Trip Records Vectorised</div>
+      </div>
+    </div>
+    </div>
+
+    <div class="hero-portrait">
+      <div class="portrait-status"><span class="wb-dot"></span> Open to opportunities</div>
+      <div class="portrait-frame">
+        <span class="pc tl"></span><span class="pc tr"></span><span class="pc bl"></span><span class="pc br"></span>
+        <img src="PROFILE.jpg" alt="Manobhi Sri Ram, AI Engineer" width="460" height="460">
+        <div class="portrait-caption">
+          <div class="portrait-name">Manobhi Sri Ram</div>
+          <div class="portrait-role">AI Engineer · Ascendion</div>
+        </div>
+      </div>
+      <div class="portrait-meta">
+        <span><i class="fas fa-location-dot"></i> Chennai, India</span>
+        <span><i class="fas fa-robot"></i> Agentic AI · LLMOps</span>
       </div>
     </div>
   </div>
