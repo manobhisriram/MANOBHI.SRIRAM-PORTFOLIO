@@ -287,8 +287,9 @@ footer{background:var(--off-black);border-top:1px solid rgba(255,255,255,0.1);pa
 .portrait-role{font-family:'JetBrains Mono',monospace;font-size:0.64rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--grey-200);margin-top:0.35rem;}
 .portrait-status{position:absolute;top:-16px;right:-28px;z-index:3;display:inline-flex;align-items:center;gap:0.55rem;background:var(--white);color:var(--black);font-family:'JetBrains Mono',monospace;font-size:0.62rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;padding:0.5rem 0.85rem;box-shadow:0 10px 30px rgba(0,0,0,0.5);}
 .portrait-status .wb-dot{width:7px;height:7px;background:#16A34A;box-shadow:0 0 8px #16A34A;}
-.portrait-meta{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:2.2rem;font-family:'JetBrains Mono',monospace;font-size:0.64rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--grey-400);}
-.portrait-meta i{margin-right:0.4rem;color:var(--white);}
+.portrait-meta{display:flex;align-items:center;gap:1rem;margin-top:2.4rem;font-family:'JetBrains Mono',monospace;font-size:0.7rem;letter-spacing:0.28em;text-transform:uppercase;color:var(--grey-200);white-space:nowrap;}
+.portrait-meta::before,.portrait-meta::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.35));}
+.portrait-meta::after{background:linear-gradient(90deg,rgba(255,255,255,0.35),transparent);}
 @media (max-width:1000px){
   .hero-container{grid-template-columns:1fr;}
   .hero-portrait{order:-1;justify-self:start;width:min(70%,260px);margin:1.5rem 0 1rem 0.5rem;}
@@ -454,13 +455,10 @@ footer{background:var(--off-black);border-top:1px solid rgba(255,255,255,0.1);pa
         <img src="PROFILE.jpg" alt="Manobhi Sri Ram, AI Engineer" width="460" height="460">
         <div class="portrait-caption">
           <div class="portrait-name">Manobhi Sri Ram</div>
-          <div class="portrait-role">AI Engineer · Ascendion</div>
+          <div class="portrait-role">Technical Lead · Ascendion</div>
         </div>
       </div>
-      <div class="portrait-meta">
-        <span><i class="fas fa-location-dot"></i> Chennai, India</span>
-        <span><i class="fas fa-robot"></i> Agentic AI · LLMOps</span>
-      </div>
+      <div class="portrait-meta"><span>Full-Stack AI Engineer</span></div>
     </div>
   </div>
 </section>
@@ -1780,7 +1778,7 @@ if(heroCanvas&&typeof THREE!=='undefined'){
     const pos=new Float32Array(count*3);
     for(let i=0;i<count*3;i++)pos[i]=(Math.random()-0.5)*20;
     geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
-    const mat=new THREE.PointsMaterial({size:0.06,map:dotTex,color:0xffffff,transparent:true,opacity:0.45,sizeAttenuation:true,depthWrite:false,alphaTest:0.01});
+    const mat=new THREE.PointsMaterial({size:2,map:dotTex,color:0xffffff,transparent:true,opacity:0.55,sizeAttenuation:false,depthWrite:false,alphaTest:0.01});
     const mesh=new THREE.Points(geo,mat);
     scene.add(mesh);
     function animHero(){requestAnimationFrame(animHero);mesh.rotation.y+=0.0002;mesh.rotation.x+=0.00008;renderer.render(scene,camera);}
